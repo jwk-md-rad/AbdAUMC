@@ -9,6 +9,7 @@ op basis van het Medspace-rooster (week 1 2023 t/m week 44 2026).
 - **[Analyse verslag – prospectief](vooruitblik.html)**: geplande verslagcapaciteit nov–dec 2026 t.o.v. eerdere jaren en sep–okt 2026 (planning, stand 8 november 2026).
 - **[Productie per FTE](productie.html)**: onderzoeken per modaliteit (abdomenradioloog of -fellow als auteur) afgezet tegen ingezette FTE, klinische FTE (zonder academische tijd, organisatie en Bonaire), contract-FTE, verslag-FTE en echo-FTE, met een rekensom en uitsplitsing die laat zien of een verandering door de productie of door de FTE komt; ongewogen en gewogen met NVvR-normtijden 2026, plus een subanalyse van de CT- en MR-herbeoordelingen per ingezette FTE. Jan 2024 – okt 2026.
 - **[Verbanden](verbanden.html)**: welke verbanden tussen productie en FTE standhouden na correctie voor seizoen en trend (per maand en jaar-op-jaar), met conclusies en zekerheid, rest na correctie, modaliteiten, staf/fellow/diensten en herbeoordelingen. Rekent in de browser uit dezelfde CSV's.
+- **[Het verhaal](verhaal.html)**: scrollverhaal in gewone taal voor het MT: productie, van aanstelling naar klinische tijd, samenstelling van het rooster, productie tegen klinische tijd, de rekensom t.o.v. vorig en eerste jaar, onderzoeken, rustige maanden, herbeoordelingen en wat we niet weten.
 - **[Tijdsbesteding fellow](fellow.html)**: hoe de tijd van de abdomenfellow (0,8-aanstelling, start nov 2025) verdeeld is over abdomenwerk, wetenschap, diensten en afwezigheid; nov 2025 – okt 2026 gerealiseerd, nov–dec 2026 planning.
 
 Online via GitHub Pages: https://jwk-md-rad.github.io/AbdAUMC/
@@ -43,7 +44,7 @@ SITE_PASSWORD='…' SITE_PASSWORD_FELLOW='…' node tools/build.mjs --unpack
 
 | Pad | Inhoud |
 | --- | --- |
-| `index.html`, `bezetting.html`, `analyse.html`, `vooruitblik.html`, `productie.html`, `verbanden.html`, `fellow.html` | Wachtwoordscherm; de inhoud staat versleuteld in `data/` |
+| `index.html`, `bezetting.html`, `analyse.html`, `vooruitblik.html`, `productie.html`, `verbanden.html`, `verhaal.html`, `fellow.html` | Wachtwoordscherm; de inhoud staat versleuteld in `data/` |
 | `data/*.enc.js` | Versleutelde pagina-inhoud en data (rooster 2023–okt 2026 en de planning nov–dec 2026) |
 | `src.enc` | Versleutelde kopie van de leesbare bronnen (`src/`), zonder de fellowbestanden |
 | `src-fellow.enc` | Fellowbronnen, versleuteld met het tweede wachtwoord |
