@@ -7,7 +7,7 @@ op basis van het Medspace-rooster (week 1 2023 t/m week 44 2026).
 - **[Bezetting abdomenradiologie](bezetting.html)**: interactief overzicht van FTE per taak per periode.
 - **[Analyse verslag – retrospectief](analyse.html)**: analyse van de tijd voor abdomen verslag 2023–2026, met vergelijking van jaren of zelfgekozen periodes, spoeddekking en afwezigheid.
 - **[Analyse verslag – prospectief](vooruitblik.html)**: geplande verslagcapaciteit nov–dec 2026 t.o.v. eerdere jaren en sep–okt 2026 (planning, stand 8 november 2026).
-- **[Productie per FTE](productie.html)**: onderzoeken per modaliteit (abdomenradioloog of -fellow als auteur) afgezet tegen ingezette FTE, contract-FTE, verslag-FTE en echo-FTE; ongewogen en gewogen met NVvR-normtijden 2026, plus een subanalyse van de CT- en MR-herbeoordelingen per ingezette FTE. Jan 2024 – okt 2026.
+- **[Productie per FTE](productie.html)**: onderzoeken per modaliteit (abdomenradioloog of -fellow als auteur) afgezet tegen ingezette FTE, klinische FTE (zonder academische tijd, organisatie en Bonaire), contract-FTE, verslag-FTE en echo-FTE, met een rekensom en uitsplitsing die laat zien of een verandering door de productie of door de FTE komt; ongewogen en gewogen met NVvR-normtijden 2026, plus een subanalyse van de CT- en MR-herbeoordelingen per ingezette FTE. Jan 2024 – okt 2026.
 - **[Tijdsbesteding fellow](fellow.html)**: hoe de tijd van de abdomenfellow (0,8-aanstelling, start nov 2025) verdeeld is over abdomenwerk, wetenschap, diensten en afwezigheid; nov 2025 – okt 2026 gerealiseerd, nov–dec 2026 planning.
 
 Online via GitHub Pages: https://jwk-md-rad.github.io/AbdAUMC/
