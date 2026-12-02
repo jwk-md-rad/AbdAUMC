@@ -3,7 +3,7 @@
  * Bouwt de met een wachtwoord versleutelde pagina's.
  *
  * De leesbare bronnen staan in src/ (niet in git):
- *   src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/productie.html, src/fellow.html,
+ *   src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/productie.html, src/verbanden.html, src/fellow.html,
  *   src/bezetting-abdomen-2023-2026.csv, src/vooruitblik-nov-dec-2026.csv (planning),
  *   src/productie-modaliteit-abd.csv en src/productie-herbeoordeling.csv (productie per maand) en
  *   src/fellow-tijdsbesteding.csv (alleen versleuteld in de repo)
@@ -28,7 +28,7 @@ import { createInterface } from 'node:readline';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
-const PAGES = ['index', 'bezetting', 'analyse', 'vooruitblik', 'productie', 'fellow'];
+const PAGES = ['index', 'bezetting', 'analyse', 'vooruitblik', 'productie', 'verbanden', 'fellow'];
 const CSV = 'bezetting-abdomen-2023-2026.csv';
 // Extra datasets (versleuteld meegestuurd, beschikbaar als dash.data(id))
 const EXTRA = { vooruitblik: 'vooruitblik-nov-dec-2026.csv', productie: 'productie-modaliteit-abd.csv', herbeoordeling: 'productie-herbeoordeling.csv' };
