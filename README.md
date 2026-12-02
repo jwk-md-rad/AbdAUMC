@@ -7,7 +7,7 @@ op basis van het Medspace-rooster (week 1 2023 t/m week 44 2026).
 - **[Bezetting abdomenradiologie](bezetting.html)**: interactief overzicht van FTE per taak per periode.
 - **[Analyse verslag – retrospectief](analyse.html)**: analyse van de tijd voor abdomen verslag 2023–2026, met vergelijking van jaren of zelfgekozen periodes, spoeddekking en afwezigheid.
 - **[Analyse verslag – prospectief](vooruitblik.html)**: geplande verslagcapaciteit nov–dec 2026 t.o.v. eerdere jaren en sep–okt 2026 (planning, stand 8 november 2026).
-- **[Productie per FTE](productie.html)**: onderzoeken per modaliteit (abdomenradioloog of -fellow als auteur) afgezet tegen ingezette FTE, contract-FTE, verslag-FTE en echo-FTE; ongewogen en gewogen met NVvR-normtijden 2026. Jan 2024 – okt 2026. *Productiedata nog voorlopig.*
+- **[Productie per FTE](productie.html)**: onderzoeken per modaliteit (abdomenradioloog of -fellow als auteur) afgezet tegen ingezette FTE, contract-FTE, verslag-FTE en echo-FTE; ongewogen en gewogen met NVvR-normtijden 2026, plus een subanalyse van de CT- en MR-herbeoordelingen per ingezette FTE. Jan 2024 – okt 2026.
 - **[Tijdsbesteding fellow](fellow.html)**: hoe de tijd van de abdomenfellow (0,8-aanstelling, start nov 2025) verdeeld is over abdomenwerk, wetenschap, diensten en afwezigheid; nov 2025 – okt 2026 gerealiseerd, nov–dec 2026 planning.
 
 Online via GitHub Pages: https://jwk-md-rad.github.io/AbdAUMC/
@@ -61,7 +61,7 @@ De leesbare bronnen staan in `src/`, dat **niet** in git staat (zie `.gitignore`
 node tools/build.mjs --unpack
 
 # 2. Pas src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/productie.html,
-#    src/bezetting-abdomen-2023-2026.csv, src/productie-modaliteit-abd.csv,
+#    src/bezetting-abdomen-2023-2026.csv, src/productie-modaliteit-abd.csv, src/productie-herbeoordeling.csv,
 #    src/vooruitblik-nov-dec-2026.csv (geplande weken; niet in de hoofd-CSV zetten),
 #    src/fellow.html of src/fellow-tijdsbesteding.csv aan
 
@@ -82,15 +82,16 @@ Zie de secties *Werkwijze* en *Kanttekeningen* op de pagina's.
 
 ## Productiedata vervangen
 
-De pagina *Productie per FTE* rekent alles in de browser uit `src/productie-modaliteit-abd.csv`;
+De pagina *Productie per FTE* rekent alles in de browser uit `src/productie-modaliteit-abd.csv` en
+`src/productie-herbeoordeling.csv` (herbeoordelingen CT en MR, bovenop de productie);
 er staan geen cijfers vast in de pagina. Nieuwe productiedata inladen:
 
-1. Zet de nieuwe export neer als `src/productie-modaliteit-abd.csv` (zelfde naam).
+1. Zet de nieuwe exports neer onder dezelfde namen.
 2. Vorm: één rij per maand, eerste kolom de maand, daarna één kolom per modaliteit met aantallen.
    Maanden als `jan.-2024`, `mei-24`, `januari 2024`, `2024-01` of `01-2024`; scheidingsteken `;`, `,` of tab.
    Een kolom *Totaal* wordt genegeerd; een nieuwe modaliteit krijgt standaard 10 minuten normtijd.
-3. Zijn de data definitief, zet dan `VOORLOPIG = false` bovenaan het script in `src/productie.html`
-   en `PROD_VOORLOPIG = false` in `src/index.html`.
+3. Zijn de data voorlopig, zet dan `VOORLOPIG = true` bovenaan het script in `src/productie.html`
+   en `PROD_VOORLOPIG = true` in `src/index.html`; dan staat er een melding op de pagina.
 4. Bouwen met `node tools/build.mjs`, committen en pushen.
 
 Alleen maanden met zowel productie als een volledig gerealiseerd rooster tellen mee; een duidelijk
