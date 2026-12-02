@@ -3,9 +3,10 @@
  * Bouwt de met een wachtwoord versleutelde pagina's.
  *
  * De leesbare bronnen staan in src/ (niet in git):
- *   src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/fellow.html,
- *   src/bezetting-abdomen-2023-2026.csv, src/vooruitblik-nov-dec-2026.csv (planning) en
- *   src/fellow-tijdsbesteding.csv (alle drie alleen versleuteld in de repo)
+ *   src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/productie.html, src/fellow.html,
+ *   src/bezetting-abdomen-2023-2026.csv, src/vooruitblik-nov-dec-2026.csv (planning),
+ *   src/productie-modaliteit-abd.csv (productie per modaliteit per maand) en
+ *   src/fellow-tijdsbesteding.csv (alleen versleuteld in de repo)
  *
  * Gebruik (Node 18 of nieuwer, geen extra pakketten nodig):
  *   SITE_PASSWORD='...' node tools/build.mjs           bouw de site uit src/
@@ -27,10 +28,10 @@ import { createInterface } from 'node:readline';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
-const PAGES = ['index', 'bezetting', 'analyse', 'vooruitblik', 'fellow'];
+const PAGES = ['index', 'bezetting', 'analyse', 'vooruitblik', 'productie', 'fellow'];
 const CSV = 'bezetting-abdomen-2023-2026.csv';
 // Extra datasets (versleuteld meegestuurd, beschikbaar als dash.data(id))
-const EXTRA = { vooruitblik: 'vooruitblik-nov-dec-2026.csv' };
+const EXTRA = { vooruitblik: 'vooruitblik-nov-dec-2026.csv', productie: 'productie-modaliteit-abd.csv' };
 // Pagina's met een eigen (tweede) wachtwoord: pagina en data worden met die sleutel versleuteld,
 // de bronnen apart in src-<naam>.enc. Met het algemene wachtwoord zijn ze niet te openen.
 const PRIVATE = { fellow: { env: 'SITE_PASSWORD_FELLOW', extra: { fellow: 'fellow-tijdsbesteding.csv' } } };

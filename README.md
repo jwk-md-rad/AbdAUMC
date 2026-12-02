@@ -7,6 +7,7 @@ op basis van het Medspace-rooster (week 1 2023 t/m week 44 2026).
 - **[Bezetting abdomenradiologie](bezetting.html)**: interactief overzicht van FTE per taak per periode.
 - **[Analyse verslag – retrospectief](analyse.html)**: analyse van de tijd voor abdomen verslag 2023–2026, met vergelijking van jaren of zelfgekozen periodes, spoeddekking en afwezigheid.
 - **[Analyse verslag – prospectief](vooruitblik.html)**: geplande verslagcapaciteit nov–dec 2026 t.o.v. eerdere jaren en sep–okt 2026 (planning, stand 8 november 2026).
+- **[Productie per FTE](productie.html)**: onderzoeken per modaliteit (abdomenradioloog of -fellow als auteur) afgezet tegen ingezette FTE, contract-FTE, verslag-FTE en echo-FTE; ongewogen en gewogen met NVvR-normtijden 2026. Jan 2024 – okt 2026. *Productiedata nog voorlopig.*
 - **[Tijdsbesteding fellow](fellow.html)**: hoe de tijd van de abdomenfellow (0,8-aanstelling, start nov 2025) verdeeld is over abdomenwerk, wetenschap, diensten en afwezigheid; nov 2025 – okt 2026 gerealiseerd, nov–dec 2026 planning.
 
 Online via GitHub Pages: https://jwk-md-rad.github.io/AbdAUMC/
@@ -41,7 +42,7 @@ SITE_PASSWORD='…' SITE_PASSWORD_FELLOW='…' node tools/build.mjs --unpack
 
 | Pad | Inhoud |
 | --- | --- |
-| `index.html`, `bezetting.html`, `analyse.html`, `vooruitblik.html`, `fellow.html` | Wachtwoordscherm; de inhoud staat versleuteld in `data/` |
+| `index.html`, `bezetting.html`, `analyse.html`, `vooruitblik.html`, `productie.html`, `fellow.html` | Wachtwoordscherm; de inhoud staat versleuteld in `data/` |
 | `data/*.enc.js` | Versleutelde pagina-inhoud en data (rooster 2023–okt 2026 en de planning nov–dec 2026) |
 | `src.enc` | Versleutelde kopie van de leesbare bronnen (`src/`), zonder de fellowbestanden |
 | `src-fellow.enc` | Fellowbronnen, versleuteld met het tweede wachtwoord |
@@ -59,7 +60,8 @@ De leesbare bronnen staan in `src/`, dat **niet** in git staat (zie `.gitignore`
 # 1. Bronnen terugzetten uit src.enc (vraagt om het wachtwoord)
 node tools/build.mjs --unpack
 
-# 2. Pas src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/bezetting-abdomen-2023-2026.csv
+# 2. Pas src/index.html, src/bezetting.html, src/analyse.html, src/vooruitblik.html, src/productie.html,
+#    src/bezetting-abdomen-2023-2026.csv, src/productie-modaliteit-abd.csv,
 #    src/vooruitblik-nov-dec-2026.csv (geplande weken; niet in de hoofd-CSV zetten),
 #    src/fellow.html of src/fellow-tijdsbesteding.csv aan
 
@@ -77,3 +79,27 @@ en open http://localhost:8000.
 Eén dagdeel (ochtend of middag op een werkdag) telt als 0,1 FTE; een dagdeel met twee taken telt half voor elk.
 Avond-, nacht- en weekenddiensten staan apart, in dagdelen. Het rooster is planning, geen productie.
 Zie de secties *Werkwijze* en *Kanttekeningen* op de pagina's.
+
+## Productiedata vervangen
+
+De pagina *Productie per FTE* rekent alles in de browser uit `src/productie-modaliteit-abd.csv`;
+er staan geen cijfers vast in de pagina. Nieuwe productiedata inladen:
+
+1. Zet de nieuwe export neer als `src/productie-modaliteit-abd.csv` (zelfde naam).
+2. Vorm: één rij per maand, eerste kolom de maand, daarna één kolom per modaliteit met aantallen.
+   Maanden als `jan.-2024`, `mei-24`, `januari 2024`, `2024-01` of `01-2024`; scheidingsteken `;`, `,` of tab.
+   Een kolom *Totaal* wordt genegeerd; een nieuwe modaliteit krijgt standaard 10 minuten normtijd.
+3. Zijn de data definitief, zet dan `VOORLOPIG = false` bovenaan het script in `src/productie.html`
+   en `PROD_VOORLOPIG = false` in `src/index.html`.
+4. Bouwen met `node tools/build.mjs`, committen en pushen.
+
+Alleen maanden met zowel productie als een volledig gerealiseerd rooster tellen mee; een duidelijk
+onvolledige laatste maand (minder dan de helft van het mediane maandtotaal) valt automatisch af.
+Onder *Data-controle* op de pagina staat wat er is ingelezen en weggelaten.
+
+De NVvR-normtijden (minuten per modaliteit) staan bovenaan het script in `src/productie.html` (`NORM`)
+en, voor de tegel op het overzicht, in `src/index.html` (`NORMMIN`). Lezers kunnen ze op de pagina
+aanpassen; dat geldt alleen in hun eigen browser.
+
+`fellow.html` is met een eigen wachtwoord versleuteld; de link *Productie per FTE* is direct in het
+gebouwde `fellow.html` gezet. Voeg hem ook toe aan `src/fellow.html` bij de volgende fellowbuild.
